@@ -1,0 +1,134 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #555;
+}
+.box {
+  display: flex;
+  flex-direction: column;
+}
+
+.clockContainer {
+  position: relative;
+  margin-top: 7rem;
+  width: 30rem;
+  height: 30rem;
+  background-image: url("https://i.pinimg.com/474x/d3/d4/d9/d3d4d938d0fd07568a180fc0859ee212.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  box-shadow: inset 2px 2px 110px 20px black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 20px solid #222;
+}
+.clockContainer::before {
+  position: absolute;
+  content: "";
+  background-color: #222;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  z-index: 4;
+  border: 5px dashed yellow;
+}
+.sec {
+  display: flex;
+  justify-content: center;
+  height: 230px;
+}
+.sec::before {
+  content: "";
+  position: absolute;
+  background-color: red;
+  width: 2px;
+  height: 160px;
+  border-radius: 9px 9px 0 0;
+  z-index: 3;
+}
+.min {
+  display: flex;
+  justify-content: center;
+  height: 200px;
+}
+.min::before {
+  content: "";
+  position: absolute;
+  background-color: #222;
+  width: 4px;
+  height: 140px;
+  border-radius: 9px 9px 0 0;
+  z-index: 2;
+}
+.hour {
+  display: flex;
+  justify-content: center;
+  height: 180px;
+}
+.hour::before {
+  content: "";
+  position: absolute;
+  background-color: yellow;
+  border: 1px solid black;
+  width: 10px;
+  height: 80px;
+  border-radius: 9px 9px 0 0;
+  z-index: 1;
+}
+.btn {
+  border: 3px solid #222;
+  width: 5rem;
+  height: 3rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover {
+  background-color: lightgray;
+}
+.btn > i {
+  font-size: 2rem;
+  color: green;
+}
+
+@media screen and (max-width: 767px) {
+  .clockContainer {
+    width: 15rem;
+    height: 15rem;
+    margin-top: 3rem;
+    border: 10px solid black;
+  }
+  .clockContainer::before {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 3px dashed yellow;
+  }
+
+  .sec {
+    height: 120px;
+  }
+  .sec::before {
+    height: 80px;
+  }
+  .min {
+    height: 100px;
+  }
+  .min::before {
+    height: 70px;
+  }
+  .hour {
+    height: 80px;
+  }
+  .hour::before {
+    height: 60px;
+    width: 6px;
+  }
+}
